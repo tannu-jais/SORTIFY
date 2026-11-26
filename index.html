@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SORTIFY — Python List & Algorithm Lab</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#070b16;
+  --card:#101728;
+  --card2:#0d1322;
+  --cyan:#22d3ee;
+  --purple:#8b5cf6;
+  --text:#f5f7ff;
+  --muted:#94a3b8;
+  --yellow:#facc15;
+  --red:#fb5b45;
+  --green:#22c55e;
+  --border:rgba(255,255,255,.09);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:Inter,Segoe UI,Arial,sans-serif;
+  background:
+    radial-gradient(circle at 10% 10%,rgba(34,211,238,.09),transparent 30%),
+    radial-gradient(circle at 90% 20%,rgba(139,92,246,.12),transparent 30%),
+    var(--bg);
+  color:var(--text);
+  min-height:100vh;
+}
+nav{
+  position:sticky;top:0;z-index:20;
+  backdrop-filter:blur(16px);
+  background:rgba(7,11,22,.82);
+  border-bottom:1px solid var(--border);
+  padding:14px 5%;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.logo{font-size:22px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--cyan)}
+.navlinks{display:flex;gap:20px}
+.navlinks a{color:var(--muted);text-decoration:none;font-size:14px}
+.navlinks a:hover{color:var(--cyan)}
+.container{width:min(1120px,92%);margin:auto}
+section{padding:70px 0}
+.hero{
+  min-height:650px;
+  display:flex;align-items:center;
+  text-align:center;
+}
+.hero-inner{width:100%}
+.badge{
+  display:inline-block;
+  border:1px solid rgba(34,211,238,.3);
+  color:var(--cyan);
+  padding:8px 15px;border-radius:30px;
+  font-size:13px;margin-bottom:20px;
+  background:rgba(34,211,238,.06);
+}
+h1{
+  font-size:clamp(55px,10vw,110px);
+  line-height:.9;
+  font-weight:950;
+  letter-spacing:-5px;
+  background:linear-gradient(90deg,#fff,var(--cyan),#a78bfa);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+.hero h2{font-size:clamp(22px,4vw,38px);margin:22px 0 12px}
+.hero p{color:var(--muted);max-width:650px;margin:auto;font-size:17px;line-height:1.7}
+.flow{
+  margin:35px auto;
+  display:flex;justify-content:center;align-items:center;
+  gap:10px;flex-wrap:wrap;
+}
+.flow span{
+  padding:12px 18px;border:1px solid var(--border);
+  border-radius:12px;background:rgba(255,255,255,.035);
+  font-weight:700;font-size:13px;
+}
+.flow b{color:var(--cyan)}
+.btn{
+  border:0;border-radius:12px;padding:13px 20px;
+  color:white;background:linear-gradient(135deg,var(--cyan),var(--purple));
+  font-weight:800;cursor:pointer;
+  transition:.2s;box-shadow:0 8px 25px rgba(34,211,238,.12);
+}
+.btn:hover{transform:translateY(-2px)}
+.btn.secondary{
+  background:rgba(255,255,255,.06);
+  border:1px solid var(--border);
+  box-shadow:none;
+}
+.section-title{text-align:center;margin-bottom:35px}
+.section-title h2{font-size:34px;margin-bottom:8px}
+.section-title p{color:var(--muted)}
+.card{
+  background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+  border:1px solid var(--border);
+  border-radius:20px;padding:25px;
+  box-shadow:0 15px 50px rgba(0,0,0,.2);
+}
+.controls{
+  display:flex;gap:10px;flex-wrap:wrap;
+  align-items:center;margin:20px 0;
+}
+input,select{
+  background:#080d19;color:white;
+  border:1px solid var(--border);
+  border-radius:10px;padding:12px;
+  outline:none;
+}
+input:focus,select:focus{border-color:var(--cyan)}
+.list{
+  min-height:110px;
+  display:flex;gap:12px;flex-wrap:wrap;
+  align-items:center;
+  padding:20px;
+  border-radius:15px;
+  background:rgba(0,0,0,.18);
+}
+.item{
+  position:relative;
+  min-width:65px;height:65px;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:14px;
+  background:linear-gradient(145deg,#18243a,#101827);
+  border:1px solid rgba(34,211,238,.25);
+  font-size:22px;font-weight:900;
+  transition:.35s;
+}
+.index{
+  position:absolute;bottom:-22px;
+  font-size:11px;color:var(--muted);font-weight:500;
+}
+.info{
+  color:var(--muted);margin-top:25px;
+  display:flex;gap:25px;flex-wrap:wrap;
+}
+.grid{
+  display:grid;
+  grid-template-columns:1.5fr 1fr;
+  gap:20px;
+}
+.visualizer{
+  height:370px;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  gap:10px;
+  padding:30px 20px 45px;
+  background:rgba(0,0,0,.18);
+  border-radius:15px;
+  overflow:hidden;
+}
+.bar-wrap{
+  height:100%;
+  flex:1;
+  max-width:75px;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  position:relative;
+}
+.bar{
+  width:100%;
+  min-height:20px;
+  border-radius:8px 8px 3px 3px;
+  background:linear-gradient(180deg,var(--cyan),#2563eb);
+  transition:height .35s,background .2s,transform .35s;
+  display:flex;align-items:flex-start;justify-content:center;
+  padding-top:7px;font-weight:800;font-size:13px;
+}
+.bar.compare{background:var(--yellow);color:#111}
+.bar.swap{background:var(--red);color:#fff;transform:translateY(-8px)}
+.bar.sorted{background:var(--green)}
+.code{
+  background:#060a12;border-radius:14px;
+  padding:20px;font-family:Consolas,monospace;
+  font-size:13px;line-height:2;
+  overflow:auto;
+}
+.code-line{padding:2px 8px;border-radius:5px;color:#cbd5e1}
+.code-line.active{background:rgba(34,211,238,.18);color:white}
+.keyword{color:#c084fc}
+.func{color:#22d3ee}
+.number{color:#fbbf24}
+.string{color:#86efac}
+.log{
+  height:190px;overflow:auto;
+  background:#070b13;padding:15px;
+  border-radius:12px;
+  font-family:monospace;font-size:13px;
+}
+.log div{padding:5px 0;color:#cbd5e1}
+.log div:last-child{color:var(--cyan)}
+.explain{
+  margin-top:15px;padding:18px;
+  border-left:3px solid var(--cyan);
+  background:rgba(34,211,238,.05);
+  border-radius:8px;color:#dbeafe;
+}
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:10px;margin-top:20px;
+}
+.stat{
+  text-align:center;padding:15px;
+  background:rgba(255,255,255,.035);
+  border:1px solid var(--border);
+  border-radius:12px;
+}
+.stat strong{display:block;font-size:25px;color:var(--cyan)}
+.stat small{color:var(--muted)}
+.range{width:150px;accent-color:var(--cyan)}
+.complete{
+  display:none;margin-top:25px;
+  border:1px solid rgba(34,197,94,.3);
+  background:rgba(34,197,94,.06);
+}
+.complete.show{display:block}
+.result{
+  display:flex;gap:20px;flex-wrap:wrap;margin-top:15px;
+}
+.result-box{
+  flex:1;min-width:220px;
+  background:rgba(0,0,0,.2);
+  padding:18px;border-radius:12px;
+}
+.result-box span{color:var(--muted);font-size:13px}
+.result-box strong{display:block;margin-top:8px;color:var(--green)}
+footer{
+  text-align:center;padding:45px 20px;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+}
+.toast{
+  position:fixed;right:20px;bottom:20px;
+  background:#111827;border:1px solid var(--border);
+  padding:14px 18px;border-radius:12px;
+  opacity:0;transform:translateY(20px);
+  transition:.3s;z-index:100;
+}
+.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:800px){
+  .grid{grid-template-columns:1fr}
+  .mobile-menu-btn{
+  display:none;
+  background:transparent;
+  border:1px solid var(--border);
+  color:var(--text);
+  font-size:22px;
+  padding:7px 11px;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+@media(max-width:800px){
+
+  .grid{
+    grid-template-columns:1fr;
+  }
+
+  .mobile-menu-btn{
+    display:block;
+  }
+
+  .navlinks{
+    position:absolute;
+    top:100%;
+    left:0;
+    right:0;
+
+    display:none;
+    flex-direction:column;
+    gap:0;
+
+    padding:10px 5%;
+
+    background:rgba(7,11,22,.97);
+    backdrop-filter:blur(16px);
+
+    border-bottom:1px solid var(--border);
+  }
+
+  .navlinks.show{
+    display:flex;
+  }
+
+  .navlinks a{
+    padding:13px 0;
+    border-bottom:1px solid var(--border);
+  }
+
+  .navlinks a:last-child{
+    border-bottom:none;
+  }
+
+  .stats{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  section{
+    padding:50px 0;
+  }
+}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  section{padding:50px 0}
+}
+@media(max-width:500px){
+  .container{width:94%}
+  .hero{min-height:560px}
+  h1{letter-spacing:-3px}
+  .visualizer{height:300px;gap:5px;padding-left:8px;padding-right:8px}
+  .bar{font-size:10px}
+  .item{min-width:55px;height:55px}
+  .controls .btn{flex:1}
+}
+
+/* =========================
+   SORTING CHALLENGE
+========================= */
+
+.challenge-info{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  flex-wrap:wrap;
+  margin-bottom:25px;
+}
+
+.challenge-info div{
+  min-width:120px;
+  padding:15px;
+  text-align:center;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:rgba(0,0,0,.2);
+}
+
+.challenge-info span{
+  display:block;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.challenge-info strong{
+  display:block;
+  margin-top:6px;
+  font-size:24px;
+  color:var(--green);
+}
+
+.game-list{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin:25px 0;
+  min-height:70px;
+}
+
+.game-number{
+  width:58px;
+  height:58px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:12px;
+  background:rgba(255,255,255,.08);
+  border:2px solid var(--border);
+  font-size:20px;
+  font-weight:800;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.game-number:hover{
+  transform:translateY(-4px);
+}
+
+.game-number.selected{
+  border-color:var(--green);
+  box-shadow:0 0 15px rgba(0,255,150,.3);
+}
+
+.game-number.correct{
+  border-color:#22c55e;
+}
+
+.game-number.wrong{
+  border-color:#ef4444;
+}
+
+.challenge-info + .game-list{
+  user-select:none;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">SORT<span>IFY</span></div>
+
+  <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Open navigation">
+    ☰
+  </button>
+
+  <div class="navlinks" id="navLinks">
+    <a href="#list" onclick="closeMobileMenu()">List Lab</a>
+    <a href="#visualizer" onclick="closeMobileMenu()">Visualizer</a>
+    <a href="#battle" onclick="closeMobileMenu()">Battle</a>
+    <a href="#challenge" onclick="closeMobileMenu()">Challenge</a>
+    <a href="#insights" onclick="closeMobileMenu()">Insights</a>
+  </div>
+</nav>
+
+<header class="hero">
+<div class="container hero-inner">
+  <div class="badge">PYTHON × ALGORITHMS • COLLEGE PROJECT</div>
+  <h1>SORTIFY</h1>
+  <h2>Python List & Algorithm Lab</h2>
+  <p>
+    Build a list, manipulate it, and visualize how Bubble Sort
+    solves the problem step by step.
+  </p>
+
+  <div class="flow">
+    <span>CREATE</span><b>→</b>
+    <span>MANIPULATE</span><b>→</b>
+    <span>SORT</span>
+  </div>
+
+  <button class="btn" onclick="document.getElementById('list').scrollIntoView()">
+    START SORTING LAB
+  </button>
+</div>
+</header>
+
+<section id="list">
+<div class="container">
+  <div class="section-title">
+    <h2>Build Your List</h2>
+    <p>Experiment with Python List operations interactively.</p>
+  </div>
+
+  <div class="card">
+    <div class="controls">
+      <input id="valueInput" type="number" placeholder="Enter value">
+      <input id="indexInput" type="number" min="0" placeholder="Index">
+      <button class="btn" onclick="appendValue()">Append</button>
+      <button class="btn secondary" onclick="insertValue()">Insert</button>
+      <button class="btn secondary" onclick="removeValue()">Remove</button>
+      <button class="btn secondary" onclick="popValue()">Pop</button>
+      <button class="btn secondary" onclick="resetList()">Reset</button>
+    </div>
+
+    <div id="listDisplay" class="list"></div>
+
+    <div class="info">
+      <span>Length: <strong id="length">6</strong></span>
+      <span>Python List: <strong>Ordered • Mutable</strong></span>
+    </div>
+
+    <div class="explain">
+      <strong>Python List:</strong>
+      An ordered and changeable collection of items.
+      <br><br>
+      <code id="operationCode">numbers = [7, 3, 9, 2, 5, 8]</code>
+    </div>
+
+    <div style="margin-top:25px;text-align:right">
+      <button class="btn" onclick="document.getElementById('visualizer').scrollIntoView()">
+        Continue to Algorithm →
+      </button>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="visualizer">
+<div class="container">
+
+  <div class="section-title">
+    <h2>Bubble Sort Visualizer</h2>
+    <p>Watch adjacent elements compare, swap and move into position.</p>
+  </div>
+
+  <div class="card">
+    <div class="controls">
+      <button class="btn secondary" onclick="previousStep()">◀ Previous</button>
+      <button class="btn" onclick="nextStep()">▶ Next</button>
+      <button class="btn" onclick="play()">▶ Play</button>
+      <button class="btn secondary" onclick="pause()">⏸ Pause</button>
+      <button class="btn secondary" onclick="resetSort()">↻ Reset</button>
+
+      <label style="color:#94a3b8">
+        Speed
+        <input id="speed" class="range" type="range" min="100" max="1200" value="550">
+      </label>
+    </div>
+
+    <div id="visualizerBars" class="visualizer"></div>
+
+    <div class="stats">
+      <div class="stat">
+        <strong id="comparisons">0</strong>
+        <small>Comparisons</small>
+      </div>
+      <div class="stat">
+        <strong id="swaps">0</strong>
+        <small>Swaps</small>
+      </div>
+      <div class="stat">
+        <strong id="pass">0</strong>
+        <small>Pass</small>
+      </div>
+      <div class="stat">
+        <strong id="step">0</strong>
+        <small>Step</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid" style="margin-top:20px">
+
+    <div class="card">
+      <h3 style="margin-bottom:15px">Python Bubble Sort</h3>
+
+      <div class="code">
+        <div class="code-line" id="code1">
+          <span class="keyword">for</span> i <span class="keyword">in</span> <span class="func">range</span>(n):
+        </div>
+        <div class="code-line" id="code2">
+          &nbsp;&nbsp;<span class="keyword">for</span> j <span class="keyword">in</span> <span class="func">range</span>(n-i-1):
+        </div>
+        <div class="code-line" id="code3">
+          &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">if</span> arr[j] &gt; arr[j+1]:
+        </div>
+        <div class="code-line" id="code4">
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;arr[j], arr[j+1] =
+        </div>
+        <div class="code-line" id="code5">
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;arr[j+1], arr[j]
+        </div>
+      </div>
+
+      <div class="explain" id="explanation">
+        Ready to begin Bubble Sort.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:15px">Step Log</h3>
+      <div class="log" id="stepLog">
+        <div>→ Ready to sort the current list.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div id="result" class="card complete">
+    <h2>🎉 Sorting Complete</h2>
+
+    <div class="result">
+      <div class="result-box">
+        <span>Original List</span>
+        <strong id="originalResult"></strong>
+      </div>
+
+      <div class="result-box">
+        <span>Sorted List</span>
+        <strong id="sortedResult"></strong>
+      </div>
+
+      <div class="result-box">
+        <span>Algorithm</span>
+        <strong>Bubble Sort</strong>
+      </div>
+    </div>
+
+    <div class="controls">
+      <span>Comparisons: <b id="finalComparisons">0</b></span>
+      <span>Swaps: <b id="finalSwaps">0</b></span>
+      <button class="btn" onclick="resetSort()">Restart Sorting</button>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<section id="battle">
+  <div class="container">
+    <div class="section-title">
+      <h2>⚔️ Algorithm Battle</h2>
+      <p>Which algorithm performs better on the same list?</p>
+    </div>
+
+    <div class="card">
+      <div class="controls">
+        <button class="btn" onclick="runBattle()">⚔️ Start Battle</button>
+        <button class="btn secondary" onclick="resetBattle()">↻ Reset</button>
+      </div>
+
+      <div class="grid">
+        <div class="result-box">
+          <h3>🫧 Bubble Sort</h3>
+          <p style="color:#94a3b8;margin-top:8px">
+            Repeatedly compares adjacent elements and swaps them.
+          </p>
+
+          <div class="stats">
+            <div class="stat">
+              <strong id="bubbleComp">0</strong>
+              <small>Comparisons</small>
+            </div>
+            <div class="stat">
+              <strong id="bubbleSwap">0</strong>
+              <small>Swaps</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-box">
+          <h3>🎯 Selection Sort</h3>
+          <p style="color:#94a3b8;margin-top:8px">
+            Finds the minimum element and places it at the correct position.
+          </p>
+
+          <div class="stats">
+            <div class="stat">
+              <strong id="selectionComp">0</strong>
+              <small>Comparisons</small>
+            </div>
+            <div class="stat">
+              <strong id="selectionSwap">0</strong>
+              <small>Swaps</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="battleResult" class="complete" style="margin-top:20px">
+        <h2 id="winnerText">🏆 Battle Result</h2>
+
+        <div class="result">
+          <div class="result-box">
+            <span>Input List</span>
+            <strong id="battleInput"></strong>
+          </div>
+
+          <div class="result-box">
+            <span>Winner</span>
+            <strong id="battleWinner"></strong>
+          </div>
+
+          <div class="result-box">
+            <span>Reason</span>
+            <strong id="battleReason"></strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================
+     SORTING CHALLENGE
+========================= -->
+
+<section id="challenge">
+  <div class="container">
+
+    <div class="section-title">
+      <h2>🎮 Sorting Challenge</h2>
+      <p>Can you arrange the numbers in ascending order?</p>
+    </div>
+
+    <div class="card">
+
+      <div class="challenge-info">
+        <div>
+          <span>⏱️ Time</span>
+          <strong id="gameTime">30</strong>
+        </div>
+
+        <div>
+          <span>⭐ Score</span>
+          <strong id="gameScore">0</strong>
+        </div>
+
+        <div>
+          <span>🎯 Moves</span>
+          <strong id="gameMoves">0</strong>
+        </div>
+      </div>
+
+      <div class="game-list" id="gameList"></div>
+
+      <div class="controls">
+        <button class="btn" onclick="startGame()">
+          🎮 Start Challenge
+        </button>
+
+        <button class="btn secondary" onclick="resetGame()">
+          ↻ Reset
+        </button>
+      </div>
+
+      <p id="gameMessage" style="
+        text-align:center;
+        margin-top:18px;
+        color:var(--muted);
+        font-weight:600;
+      ">
+        Click Start Challenge to begin!
+      </p>
+
+    </div>
+  </div>
+</section>
+
+<!-- =========================
+     ALGORITHM INSIGHTS
+========================= -->
+
+<section id="insights">
+  <div class="container">
+
+    <div class="section-title">
+      <h2>🧠 Algorithm Insights</h2>
+      <p>Understand how each sorting algorithm works.</p>
+    </div>
+
+    <div class="grid">
+
+      <div class="card">
+        <h3>🫧 Bubble Sort</h3>
+        <p style="color:var(--muted);margin-top:8px">
+          Repeatedly compares adjacent elements and swaps them
+          when they are in the wrong order.
+        </p>
+
+        <div class="stats" style="margin-top:20px">
+          <div class="stat">
+            <strong>O(n²)</strong>
+            <small>Worst Case</small>
+          </div>
+
+          <div class="stat">
+            <strong>O(n)</strong>
+            <small>Best Case</small>
+          </div>
+
+          <div class="stat">
+            <strong>O(1)</strong>
+            <small>Space</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🎯 Selection Sort</h3>
+        <p style="color:var(--muted);margin-top:8px">
+          Finds the smallest element from the unsorted portion
+          and places it at the correct position.
+        </p>
+
+        <div class="stats" style="margin-top:20px">
+          <div class="stat">
+            <strong>O(n²)</strong>
+            <small>Worst Case</small>
+          </div>
+
+          <div class="stat">
+            <strong>O(n²)</strong>
+            <small>Best Case</small>
+          </div>
+
+          <div class="stat">
+            <strong>O(1)</strong>
+            <small>Space</small>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="card" style="margin-top:20px;text-align:center">
+      <h3>⚡ Quick Takeaway</h3>
+      <p style="color:var(--muted);margin-top:10px">
+        Both algorithms are simple and use constant extra space,
+        but their quadratic time complexity makes them inefficient
+        for large datasets.
+      </p>
+
+      <div class="card" id="understandingCheck" style="margin-top:20px;text-align:center;">
+  <h3>🧠 Check Your Understanding</h3>
+
+  <p id="quizQuestion"
+     style="color:var(--muted);margin:10px 0 18px;font-size:1rem;">
+    Loading question...
+  </p>
+
+  <div id="quizOptions"
+       style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:700px;margin:auto;">
+  </div>
+
+  <p id="quizFeedback"
+     style="margin-top:16px;font-weight:700;min-height:24px;">
+  </p>
+
+  <button onclick="loadQuizQuestion()"
+          style="margin-top:8px;padding:10px 18px;border-radius:10px;border:1px solid var(--border);background:var(--card2);color:var(--text);cursor:pointer;">
+    🔄 New Question
+  </button>
+  </div>
+    </div>
+
+
+
+  </div>
+</section>
+
+<footer>
+  <strong>SORTIFY</strong>
+  <p style="margin-top:8px">Python List & Algorithm Lab</p>
+  <p style="margin-top:8px">Built for PyConcept Challenge 2026</p>
+  <p style="margin-top:8px">Python Lists • Algorithms • Bubble Sort</p>
+</footer>
+
+<div id="toast" class="toast"></div>
+
+<script>
+/* =========================
+   SORTIFY — CORE JAVASCRIPT
+   ========================= */
+
+const DEFAULT_LIST = [7,3,9,2,5,8];
+
+let numbers = [...DEFAULT_LIST];
+let originalList = [...DEFAULT_LIST];
+
+let steps = [];
+let currentStep = 0;
+let comparisons = 0;
+let swaps = 0;
+let currentPass = 0;
+let playing = false;
+let timer = null;
+
+
+/* ---------- Toast ---------- */
+
+function toast(message){
+  const el = document.getElementById("toast");
+  el.textContent = message;
+  el.classList.add("show");
+
+  setTimeout(()=>{
+    el.classList.remove("show");
+  },1800);
+}
+
+
+/* ---------- List Builder ---------- */
+
+function renderList(){
+  const container = document.getElementById("listDisplay");
+
+  container.innerHTML = "";
+
+  numbers.forEach((value,index)=>{
+    const item = document.createElement("div");
+    item.className = "item";
+    item.innerHTML = `
+      ${value}
+      <span class="index">${index}</span>
+    `;
+    container.appendChild(item);
+  });
+
+  document.getElementById("length").textContent = numbers.length;
+}
+
+function getValue(){
+  const input = document.getElementById("valueInput");
+  const value = Number(input.value);
+
+  if(input.value.trim()==="" || !Number.isFinite(value)){
+    toast("Enter a valid number.");
+    return null;
+  }
+
+  return value;
+}
+
+function appendValue(){
+  const value = getValue();
+  if(value===null)return;
+
+  if(numbers.length>=10){
+    toast("Maximum 10 elements allowed.");
+    return;
+  }
+
+  numbers.push(value);
+
+  document.getElementById("operationCode").textContent =
+    `numbers.append(${value})`;
+
+  document.getElementById("valueInput").value="";
+  renderList();
+  resetSort();
+}
+
+function insertValue(){
+  const value = getValue();
+  if(value===null)return;
+
+  if(numbers.length>=10){
+    toast("Maximum 10 elements allowed.");
+    return;
+  }
+
+  const index = Number(document.getElementById("indexInput").value);
+
+  if(!Number.isInteger(index) || index<0 || index>numbers.length){
+    toast("Enter a valid index.");
+    return;
+  }
+
+  numbers.splice(index,0,value);
+
+  document.getElementById("operationCode").textContent =
+    `numbers.insert(${index}, ${value})`;
+
+  document.getElementById("valueInput").value="";
+  document.getElementById("indexInput").value="";
+
+  renderList();
+  resetSort();
+}
+
+function removeValue(){
+  const value = getValue();
+  if(value===null)return;
+
+  const index = numbers.indexOf(value);
+
+  if(index===-1){
+    toast("That value does not exist.");
+    return;
+  }
+
+  numbers.splice(index,1);
+
+  document.getElementById("operationCode").textContent =
+    `numbers.remove(${value})`;
+
+  document.getElementById("valueInput").value="";
+
+  renderList();
+  resetSort();
+}
+
+function popValue(){
+  if(numbers.length===0){
+    toast("List is already empty.");
+    return;
+  }
+
+  const removed = numbers.pop();
+
+  document.getElementById("operationCode").textContent =
+    `numbers.pop()  # removed ${removed}`;
+
+  renderList();
+  resetSort();
+}
+
+function resetList(){
+  numbers = [...DEFAULT_LIST];
+
+  document.getElementById("operationCode").textContent =
+    "numbers = [7, 3, 9, 2, 5, 8]";
+
+  renderList();
+  resetSort();
+  toast("List reset.");
+}
+
+
+/* ---------- Bubble Sort Step Generator ---------- */
+
+function generateSteps(arr){
+
+  const a = [...arr];
+  const result = [];
+
+  let comparisonsCount = 0;
+  let swapsCount = 0;
+  let pass = 0;
+
+  result.push({
+    array:[...a],
+    type:"start",
+    i:-1,
+    j:-1,
+    comparisons:0,
+    swaps:0,
+    pass:0,
+    message:"Ready to begin Bubble Sort.",
+    line:1
+  });
+
+  for(let i=0;i<a.length-1;i++){
+
+    pass++;
+
+    let swapped=false;
+
+    for(let j=0;j<a.length-i-1;j++){
+
+      comparisonsCount++;
+
+      result.push({
+        array:[...a],
+        type:"compare",
+        i,
+        j,
+        comparisons:comparisonsCount,
+        swaps:swapsCount,
+        pass,
+        message:`Comparing ${a[j]} and ${a[j+1]}.`,
+        line:3
+      });
+
+      if(a[j]>a[j+1]){
+
+        const left=a[j];
+        const right=a[j+1];
+
+        [a[j],a[j+1]]=[a[j+1],a[j]];
+
+        swapsCount++;
+        swapped=true;
+
+        result.push({
+          array:[...a],
+          before:[left,right],
+          type:"swap",
+          i,
+          j,
+          comparisons:comparisonsCount,
+          swaps:swapsCount,
+          pass,
+          message:`Swapping ${left} and ${right}.`,
+          line:4
+        });
+
+      }else{
+
+        result.push({
+          array:[...a],
+          type:"noswap",
+          i,
+          j,
+          comparisons:comparisonsCount,
+          swaps:swapsCount,
+          pass,
+          message:"The elements are already in the correct order.",
+          line:3
+        });
+      }
+    }
+
+    result.push({
+      array:[...a],
+      type:"pass",
+      i,
+      j:-1,
+      comparisons:comparisonsCount,
+      swaps:swapsCount,
+      pass,
+      message:`Pass ${pass} complete. The largest remaining element is in position.`,
+      line:2
+    });
+
+    if(!swapped)break;
+  }
+
+  result.push({
+    array:[...a],
+    type:"complete",
+    i:-1,
+    j:-1,
+    comparisons:comparisonsCount,
+    swaps:swapsCount,
+    pass,
+    message:"Sorting complete!",
+    line:1
+  });
+
+  return result;
+}
+
+
+/* ---------- Visualizer ---------- */
+
+function renderBars(stepData){
+
+  const container=document.getElementById("visualizerBars");
+
+  container.innerHTML="";
+
+  const max=Math.max(...stepData.array,1);
+
+  stepData.array.forEach((value,index)=>{
+
+    const wrap=document.createElement("div");
+    wrap.className="bar-wrap";
+
+    const bar=document.createElement("div");
+    bar.className="bar";
+
+    const height=Math.max(30,(value/max)*250);
+    bar.style.height=height+"px";
+    bar.textContent=value;
+
+    if(stepData.type==="compare" &&
+       (index===stepData.j || index===stepData.j+1)){
+      bar.classList.add("compare");
+    }
+
+    if(stepData.type==="swap" &&
+       (index===stepData.j || index===stepData.j+1)){
+      bar.classList.add("swap");
+    }
+
+    if(stepData.type==="pass" &&
+       index>=stepData.array.length-stepData.pass){
+      bar.classList.add("sorted");
+    }
+
+    if(stepData.type==="complete"){
+      bar.classList.add("sorted");
+    }
+
+    wrap.appendChild(bar);
+    container.appendChild(wrap);
+  });
+}
+
+
+/* ---------- Code Highlight ---------- */
+
+function highlightLine(line){
+
+  document.querySelectorAll(".code-line")
+    .forEach(x=>x.classList.remove("active"));
+
+  const el=document.getElementById("code"+line);
+
+  if(el)el.classList.add("active");
+}
+
+
+/* ---------- Step Log ---------- */
+
+function updateLog(message){
+
+  const log=document.getElementById("stepLog");
+
+  const entry=document.createElement("div");
+  entry.textContent="→ "+message;
+
+  log.appendChild(entry);
+
+  while(log.children.length>10){
+    log.removeChild(log.firstChild);
+  }
+
+  log.scrollTop=log.scrollHeight;
+}
+
+
+/* ---------- Apply Step ---------- */
+
+function applyStep(){
+
+  if(steps.length===0)return;
+
+  const data=steps[currentStep];
+
+  renderBars(data);
+
+  document.getElementById("comparisons").textContent=data.comparisons;
+  document.getElementById("swaps").textContent=data.swaps;
+  document.getElementById("pass").textContent=data.pass;
+  document.getElementById("step").textContent=currentStep;
+
+  document.getElementById("explanation").textContent=data.message;
+
+  highlightLine(data.line);
+
+  updateLog(data.message);
+
+  if(data.type==="complete"){
+    document.getElementById("result").classList.add("show");
+
+    document.getElementById("originalResult").textContent =
+      "["+originalList.join(", ")+"]";
+
+    document.getElementById("sortedResult").textContent =
+      "["+data.array.join(", ")+"]";
+
+    document.getElementById("finalComparisons").textContent =
+      data.comparisons;
+
+    document.getElementById("finalSwaps").textContent =
+      data.swaps;
+  }
+}
+
+
+/* ---------- Next ---------- */
+
+function nextStep(){
+
+  if(currentStep>=steps.length-1){
+    pause();
+    return;
+  }
+
+  currentStep++;
+
+  applyStep();
+}
+
+
+/* ---------- Previous ---------- */
+
+function previousStep(){
+
+  if(currentStep<=0)return;
+
+  currentStep--;
+
+  applyStep();
+}
+
+
+/* ---------- Play / Pause ---------- */
+
+function play(){
+
+  if(playing)return;
+
+  if(currentStep>=steps.length-1){
+    resetSort();
+  }
+
+  playing=true;
+
+  const speed=document.getElementById("speed");
+
+  timer=setInterval(()=>{
+
+    if(currentStep>=steps.length-1){
+      pause();
+      return;
+    }
+
+    nextStep();
+
+  },1300-Number(speed.value));
+}
+
+function pause(){
+
+  playing=false;
+
+  if(timer){
+    clearInterval(timer);
+    timer=null;
+  }
+}
+
+
+/* ---------- Reset Sorting ---------- */
+
+function resetSort(){
+
+  pause();
+
+  originalList=[...numbers];
+
+  steps=generateSteps(numbers);
+
+  currentStep=0;
+
+  document.getElementById("result").classList.remove("show");
+
+  document.getElementById("stepLog").innerHTML =
+    "<div>→ Ready to sort the current list.</div>";
+
+  applyStep();
+}
+
+
+/* ---------- Initial Load ---------- */
+
+renderList();
+resetSort();
+
+/* =========================
+   ALGORITHM BATTLE
+   ========================= */
+
+function bubbleStats(arr) {
+  let a = [...arr];
+  let comparisons = 0;
+  let swaps = 0;
+
+  for (let i = 0; i < a.length - 1; i++) {
+    let changed = false;
+
+    for (let j = 0; j < a.length - i - 1; j++) {
+      comparisons++;
+
+      if (a[j] > a[j + 1]) {
+        [a[j], a[j + 1]] = [a[j + 1], a[j]];
+        swaps++;
+        changed = true;
+      }
+    }
+
+    if (!changed) break;
+  }
+
+  return { comparisons, swaps };
+}
+
+function selectionStats(arr) {
+  let a = [...arr];
+  let comparisons = 0;
+  let swaps = 0;
+
+  for (let i = 0; i < a.length - 1; i++) {
+    let minIndex = i;
+
+    for (let j = i + 1; j < a.length; j++) {
+      comparisons++;
+
+      if (a[j] < a[minIndex]) {
+        minIndex = j;
+      }
+    }
+
+    if (minIndex !== i) {
+      [a[i], a[minIndex]] = [a[minIndex], a[i]];
+      swaps++;
+    }
+  }
+
+  return { comparisons, swaps };
+}
+
+function runBattle() {
+  if (numbers.length < 2) {
+    toast("Add at least 2 elements first.");
+    return;
+  }
+
+  const bubble = bubbleStats(numbers);
+  const selection = selectionStats(numbers);
+
+  document.getElementById("bubbleComp").textContent =
+    bubble.comparisons;
+
+  document.getElementById("bubbleSwap").textContent =
+    bubble.swaps;
+
+  document.getElementById("selectionComp").textContent =
+    selection.comparisons;
+
+  document.getElementById("selectionSwap").textContent =
+    selection.swaps;
+
+  let winner;
+  let reason;
+
+  const bubbleScore = bubble.comparisons + bubble.swaps;
+  const selectionScore = selection.comparisons + selection.swaps;
+
+  if (bubbleScore < selectionScore) {
+    winner = "Bubble Sort 🫧";
+    reason = "Fewer total operations";
+  } else if (selectionScore < bubbleScore) {
+    winner = "Selection Sort 🎯";
+    reason = "Fewer total operations";
+  } else {
+    winner = "It's a Tie 🤝";
+    reason = "Both performed equally";
+  }
+
+  document.getElementById("battleInput").textContent =
+    "[" + numbers.join(", ") + "]";
+
+  document.getElementById("battleWinner").textContent =
+    winner;
+
+  document.getElementById("battleReason").textContent =
+    reason;
+
+  document.getElementById("winnerText").textContent =
+    "🏆 " + winner + " Wins!";
+
+  document.getElementById("battleResult").classList.add("show");
+
+  document.getElementById("battle")
+    .scrollIntoView({ behavior: "smooth" });
+}
+
+function resetBattle() {
+  document.getElementById("bubbleComp").textContent = "0";
+  document.getElementById("bubbleSwap").textContent = "0";
+  document.getElementById("selectionComp").textContent = "0";
+  document.getElementById("selectionSwap").textContent = "0";
+
+  document.getElementById("battleResult").classList.remove("show");
+}
+
+/* =========================
+   SORTING CHALLENGE GAME
+========================= */
+
+let gameNumbers = [];
+let selectedIndex = null;
+let gameTime = 30;
+let gameScore = 0;
+let gameMoves = 0;
+let gameTimer = null;
+let gameRunning = false;
+
+function startGame() {
+  clearInterval(gameTimer);
+
+  gameNumbers = Array.from(
+    { length: 6 },
+    () => Math.floor(Math.random() * 90) + 10
+  );
+
+  selectedIndex = null;
+  gameTime = 30;
+  gameScore = 0;
+  gameMoves = 0;
+  gameRunning = true;
+
+  updateGameStats();
+  renderGame();
+
+  document.getElementById("gameMessage").textContent =
+    "Click two numbers to swap them!";
+
+  gameTimer = setInterval(() => {
+    gameTime--;
+
+    updateGameStats();
+
+    if (gameTime <= 0) {
+      clearInterval(gameTimer);
+      gameRunning = false;
+
+      document.getElementById("gameMessage").textContent =
+        "⏰ Time's up! Try again!";
+    }
+  }, 1000);
+}
+
+function renderGame() {
+  const container = document.getElementById("gameList");
+
+  container.innerHTML = "";
+
+  gameNumbers.forEach((num, index) => {
+    const box = document.createElement("div");
+
+    box.className = "game-number";
+
+    if (index === selectedIndex) {
+      box.classList.add("selected");
+    }
+
+    box.textContent = num;
+
+    box.onclick = () => selectNumber(index);
+
+    container.appendChild(box);
+  });
+}
+
+function selectNumber(index) {
+  if (!gameRunning) return;
+
+  if (selectedIndex === null) {
+    selectedIndex = index;
+    renderGame();
+    return;
+  }
+
+  if (selectedIndex === index) {
+    selectedIndex = null;
+    renderGame();
+    return;
+  }
+
+  [gameNumbers[selectedIndex], gameNumbers[index]] =
+    [gameNumbers[index], gameNumbers[selectedIndex]];
+
+  gameMoves++;
+  selectedIndex = null;
+
+  checkGame();
+  updateGameStats();
+  renderGame();
+}
+
+function checkGame() {
+  const sorted = [...gameNumbers].sort((a, b) => a - b);
+
+  const won = gameNumbers.every(
+    (value, index) => value === sorted[index]
+  );
+
+  if (won) {
+    clearInterval(gameTimer);
+    gameRunning = false;
+
+    gameScore = Math.max(
+      100,
+      100 + gameTime * 5 - gameMoves * 2
+    );
+
+    updateGameStats();
+
+    document.getElementById("gameMessage").textContent =
+      "🏆 You sorted it! Amazing!";
+  }
+}
+
+function updateGameStats() {
+  document.getElementById("gameTime").textContent =
+    gameTime;
+
+  document.getElementById("gameScore").textContent =
+    gameScore;
+
+  document.getElementById("gameMoves").textContent =
+    gameMoves;
+}
+
+function resetGame() {
+  clearInterval(gameTimer);
+
+  gameNumbers = [];
+  selectedIndex = null;
+  gameTime = 30;
+  gameScore = 0;
+  gameMoves = 0;
+  gameRunning = false;
+
+  document.getElementById("gameList").innerHTML = "";
+
+  document.getElementById("gameMessage").textContent =
+    "Click Start Challenge to begin!";
+
+  updateGameStats();
+}
+
+function toggleMobileMenu(){
+  document.getElementById("navLinks").classList.toggle("show");
+}
+
+function closeMobileMenu(){
+  document.getElementById("navLinks").classList.remove("show");
+}
+
+/* ---------- Check Your Understanding ---------- */
+
+const quizQuestions = [
+  {
+    question: "After the first pass of Bubble Sort, where is the largest value?",
+    options: [
+      "At the beginning",
+      "At the end",
+      "In the middle",
+      "Its position does not change"
+    ],
+    answer: 1
+  },
+  {
+    question: "What does Bubble Sort compare during each step?",
+    options: [
+      "Random elements",
+      "The first and last elements",
+      "Adjacent elements",
+      "Only the smallest elements"
+    ],
+    answer: 2
+  },
+  {
+    question: "When does Bubble Sort swap two adjacent elements?",
+    options: [
+      "When they are already sorted",
+      "When they are in the wrong order",
+      "After every comparison",
+      "Only during the last pass"
+    ],
+    answer: 1
+  },
+  {
+    question: "What happens if a complete Bubble Sort pass makes no swaps?",
+    options: [
+      "The algorithm restarts",
+      "The array is reversed",
+      "The array is already sorted",
+      "A new array is created"
+    ],
+    answer: 2
+  },
+  {
+    question: "During a Bubble Sort pass, where does the largest unsorted value move?",
+    options: [
+      "Toward the beginning",
+      "Toward the end",
+      "To the middle",
+      "It stays in the same position"
+    ],
+    answer: 1
+  },
+  {
+    question: "What is the worst-case time complexity of Bubble Sort?",
+    options: [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n²)"
+    ],
+    answer: 3
+  }
+];
+
+let currentQuizQuestion = null;
+
+function loadQuizQuestion() {
+  const questionIndex =
+    Math.floor(Math.random() * quizQuestions.length);
+
+  currentQuizQuestion = quizQuestions[questionIndex];
+
+  document.getElementById("quizQuestion").textContent =
+    currentQuizQuestion.question;
+
+  const optionsContainer =
+    document.getElementById("quizOptions");
+
+  const feedback =
+    document.getElementById("quizFeedback");
+
+  feedback.textContent = "";
+  feedback.style.color = "";
+
+  optionsContainer.innerHTML = "";
+
+  currentQuizQuestion.options.forEach((option, index) => {
+    const button = document.createElement("button");
+
+    button.textContent = option;
+
+    button.style.padding = "12px 14px";
+    button.style.borderRadius = "10px";
+    button.style.border = "1px solid var(--border)";
+    button.style.background = "var(--card2)";
+    button.style.color = "var(--text)";
+    button.style.cursor = "pointer";
+    button.style.fontSize = "0.95rem";
+
+    button.onclick = () => checkQuizAnswer(index);
+
+    optionsContainer.appendChild(button);
+  });
+}
+
+function checkQuizAnswer(selectedIndex) {
+  const feedback =
+    document.getElementById("quizFeedback");
+
+  const buttons =
+    document.querySelectorAll("#quizOptions button");
+
+  buttons.forEach(button => {
+    button.disabled = true;
+    button.style.cursor = "default";
+  });
+
+  if (selectedIndex === currentQuizQuestion.answer) {
+    feedback.textContent = "✅ Correct! Great job.";
+    feedback.style.color = "#22c55e";
+  } else {
+    feedback.textContent =
+      "❌ Not quite. Try the New Question button!";
+    feedback.style.color = "#ef4444";
+  }
+}
+
+loadQuizQuestion();
+
+</script>
+
+</body>
+</html>
